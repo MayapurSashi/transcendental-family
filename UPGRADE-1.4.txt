@@ -1,0 +1,25 @@
+TRANSCENDENTAL FAMILY — BETA 1.4
+Keep the currently working installation until consolidated acceptance testing.
+Extract this archive to a NEW folder. Back up the existing database independently before running the new version. Never run two versions against the same test database simultaneously.
+Install dependencies: py -m pip install -r requirements.txt
+Run: npm run build (on systems where python is on PATH), npm test, or py test_beta.py, py test_13.py, py test_14.py separately.
+The tests explicitly use temporary SQLite databases; they do not test Neon.
+Existing DATABASE_URL setup and administrator credentials are unchanged. Startup adds media_objects; live migration has not been tested.
+
+PRIVATE STORAGE (optional, disabled by default)
+Use a separate development database and private test bucket; do not upload real personal data.
+In Windows CMD, for local testing only:
+  set "TF_MEDIA_MODE=local"
+  set "TF_MEDIA_DIR=D:\TF-private-test-media"
+  py server.py
+For S3-compatible storage, configure environment variables privately in your terminal or hosting secret manager:
+  TF_MEDIA_MODE=s3
+  TF_S3_ENDPOINT (HTTPS endpoint from provider)
+  TF_S3_BUCKET (private bucket name, e.g. devotee-media)
+  TF_S3_REGION
+  TF_S3_ACCESS_KEY_ID
+  TF_S3_SECRET_ACCESS_KEY
+Do not share credentials or commit them. The Python server reads process environment variables, not .env files automatically. No cloud access occurs unless configured. Verify actual endpoint, region and addressing compatibility with Neon before use.
+In Private media, upload a fictional JPEG/PNG/WebP or test PDF (4 MiB max). Download as owner, verify unrelated account denied, verify assigned mentor can see photo only while profile consent is enabled, and verify deletion. Documents are owner-only. Files are streamed through the authenticated server rather than presigned URLs. No automatic avatar assignment yet.
+
+LIMITATIONS: Live Neon storage and database migration not tested. PDF signature checking is not malware scanning; no production file scanner. Local media is not included in the existing encrypted database backup; independently back up media and metadata. Storage and database operations are not atomic across services; production orphan reconciliation and deletion recovery remain necessary. Storage encryption, quotas, browser UI testing and all existing production security gaps remain to be verified. Never expose this development server publicly or store real devotee data yet.

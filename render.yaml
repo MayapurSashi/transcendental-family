@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: transcendental-family-staging
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-cloud.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60 --forwarded-allow-ips='' 'deployment:create_app()'
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: TF_ORIGIN
+        sync: false
+      - key: TF_DEPLOYMENT_ACK
+        value: fictional-data-only
+      - key: TF_MEDIA_MODE
+        value: disabled

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.enc
+__pycache__/
+node_modules/
+
+private-media/

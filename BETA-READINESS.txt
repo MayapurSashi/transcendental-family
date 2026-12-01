@@ -1,0 +1,1 @@
+Beta 1.2 development candidate. Local build and 25 local regression checks pass. See UPGRADE-1.2.txt for scope and limitations. Existing live Neon connectivity/login was verified by user with prior version; this release has not been tested against Neon. Not production ready.

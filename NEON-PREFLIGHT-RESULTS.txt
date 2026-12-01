@@ -1,0 +1,29 @@
+
+> transcendental-family@1.1.1 build
+> node --check app.js && node --check sw.js && python -m py_compile server.py backup.py test_beta.py
+
+
+> transcendental-family@1.1.1 test
+> python test_beta.py
+
+PASS unauthenticated blocked
+PASS pending account blocked
+PASS privilege escalation blocked
+PASS admin assignment
+PASS profile creation
+PASS assigned profile visibility and unrelated isolation
+PASS journal privacy
+PASS care visibility
+PASS unassigned mentor write blocked
+PASS consent revocation
+PASS shared content permissions
+PASS unrelated deletion blocked
+PASS cross-origin write blocked
+PASS audit log
+PASS logout invalidates session
+PASS suspended account session revoked and profile hidden
+PASS mentor demotion removes assignments and sessions
+PASS password change revokes sessions
+PASS login throttling
+PASS authenticated encrypted backup and restore with session invalidation
+PASS started application: GET / HTTP 200

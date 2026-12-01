@@ -1,0 +1,21 @@
+Transcendental Family Beta 1.6 — mobile and reading experience
+
+New: role-specific dashboard headings and shortcuts, searchable module navigation,
+system/light/dark appearance, three text sizes, optional justified reading,
+responsive navigation, visible keyboard focus and touch-friendly controls.
+Only device preferences are stored in localStorage; no new personal-data caching.
+No schema changes or new cloud services. Existing offline demo remains separate.
+
+Upgrade later: stop the running server, retain the old folder and any local files,
+extract this release into a new folder, install requirements, set DATABASE_URL in
+the same terminal, then run py server.py. Do not recreate the administrator.
+Use a test database/branch and fictional data only. No production deployment.
+
+Verification: npm run build passed; npm test passed (42 PASS lines, exit 0).
+Browser automation attempted using Chromium/Playwright, but navigation to the
+local test server failed with ERR_BLOCKED_BY_ADMINISTRATOR. No browser checks
+were completed. See BROWSER-RESULTS.txt. Test script included for later use.
+Native Flutter app, translated interface, offline resource reading, and actual
+mobile-device testing are not implemented by this release. Existing manifest
+and service worker are retained; installability remains unverified.
+Live Neon and all prior security/deployment limitations remain outstanding.

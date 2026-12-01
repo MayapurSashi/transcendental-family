@@ -1,0 +1,12 @@
+Beta 1.9 — Security hardening candidate (fictional data only)
+Keep Beta 1.8 and take a verified backup before testing on a separate Neon staging branch.
+Run npm run build and npm test in a clean local test environment.
+For MFA encryption, set TF_MFA_KEY to a Fernet key generated locally with:
+  py -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+Store the key securely and independently of the database; losing it prevents MFA verification.
+Set the same key in the application environment. Keep TF_REQUIRE_ADMIN_MFA=0 during enrollment.
+Stop all app instances. Run py migrate_mfa.py to encrypt legacy MFA secrets and revoke all sessions.
+Start locally with the same key, enroll all approved admins, and safely retain recovery codes.
+Stop all instances, set TF_REQUIRE_ADMIN_MFA=1 and restart. Startup rejects missing/unreadable MFA secrets, missing approved admin enrollment, or missing key; admin sessions are revoked on strict startup. New administrator promotion is blocked in strict mode. Existing local mode remains optional and can store plaintext without a key. Do not expose that mode publicly with actual data.
+Seven additive indexes are initialized on startup. Query speedup has not been measured. Live Neon migration not tested. No live database changed.
+Rollback: do not simply run older source against encrypted MFA secrets; use a verified pre-upgrade staging snapshot or a compatible version. Preserve the encryption key for encrypted snapshots. Do not restore over production without explicit approval.

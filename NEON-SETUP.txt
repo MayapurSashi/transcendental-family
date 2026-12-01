@@ -1,0 +1,8 @@
+Neon setup preflight — not deployed
+Run in PowerShell from the extracted project root:
+  npm i -g neon@latest
+  neon init -y --org-id org-patient-field-31116738 --project-id snowy-field-74304208 --branch production --services postgres,auth,ai-gateway,object-storage,functions,realtime
+  neon deploy
+If global install fails use npx neon@latest instead of neon. Complete browser sign-in if prompted; if login fails run neon login and retry. Confirm the target branch has no real records and review neon.ts before deployment. Do not publicly host the Python development server.
+Keep .env.local and .env private. The Python app currently reads DATABASE_URL from its process environment, not automatically from either file. Check generated variable names before wiring. Do not share their values. The five other services are not wired yet. Neon CLI failed in the execution environment with EAI_AGAIN registry.npmjs.org; no cloud changes were made.
+Local checks: npm run build; npm test. Start local only with npm start. Python and requirements.txt dependencies must be installed. Build is syntax validation for the existing no-bundler Python/JS architecture, not a production build.

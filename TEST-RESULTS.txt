@@ -1,0 +1,75 @@
+
+> transcendental-family@1.9.0 test
+> python test_beta.py && python test_13.py && python test_14.py && python test_15.py && python test_cloud.py && python test_deployment.py && python test_security.py
+
+PASS unauthenticated blocked
+PASS pending account blocked
+PASS privilege escalation blocked
+PASS admin assignment
+PASS profile creation
+PASS assigned profile visibility and unrelated isolation
+PASS assignment history isolation
+PASS unauthorized assignment completion blocked
+PASS learner completion visible to assigned mentor
+PASS learner can reopen assignment
+PASS assignment deletion removes progress
+PASS journal privacy
+PASS care visibility
+PASS unassigned mentor write blocked
+PASS consent revocation
+PASS shared content permissions
+PASS unrelated deletion blocked
+PASS cross-origin write blocked
+PASS audit log
+PASS logout invalidates session
+PASS suspended account session revoked and profile hidden
+PASS mentor demotion removes assignments and sessions
+PASS password change revokes sessions
+PASS login throttling
+PASS authenticated encrypted backup and restore with session invalidation
+PASS TOTP known vector
+PASS invalid MFA rejected
+PASS MFA replay rejected
+PASS recovery code single use
+PASS owner upload/download and image resize
+PASS anonymous and unrelated access denied
+PASS mentor consent required
+PASS documents remain owner-only
+PASS consent withdrawal blocks media access
+PASS invalid image rejected
+PASS authorized deletion and object removal
+PASS education authorization
+PASS resource import and duplicate prevention
+PASS unsafe resource link rejected
+PASS authorized course creation
+PASS enrolment and isolated personal completion
+PASS lesson reopening
+test_cleanup_on_read_error (__main__.CloudTests.test_cleanup_on_read_error) ... ok
+test_inventory_no_secrets (__main__.CloudTests.test_inventory_no_secrets) ... ok
+test_missing_s3 (__main__.CloudTests.test_missing_s3) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+test_auth (__main__.DeploymentTests.test_auth) ... ok
+test_guard (__main__.DeploymentTests.test_guard) ... ok
+test_headers (__main__.DeploymentTests.test_headers) ... ok
+test_health (__main__.DeploymentTests.test_health) ... ok
+test_health_failure (__main__.DeploymentTests.test_health_failure) ... ok
+test_limits (__main__.DeploymentTests.test_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.383s
+
+OK
+test_cipher (__main__.SecurityTests.test_cipher) ... ok
+test_indexes (__main__.SecurityTests.test_indexes) ... ok
+test_migration (__main__.SecurityTests.test_migration) ... ok
+test_strict_enrolled (__main__.SecurityTests.test_strict_enrolled) ... ok
+test_strict_unenrolled (__main__.SecurityTests.test_strict_unenrolled) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.437s
+
+OK

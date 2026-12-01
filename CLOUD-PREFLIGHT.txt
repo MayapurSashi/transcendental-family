@@ -1,0 +1,12 @@
+{
+  "DATABASE_URL": false,
+  "TF_MEDIA_MODE": false,
+  "TF_S3_ENDPOINT": false,
+  "TF_S3_BUCKET": false,
+  "TF_S3_REGION": false,
+  "TF_S3_ACCESS_KEY_ID": false,
+  "TF_S3_SECRET_ACCESS_KEY": false
+}
+
+Neon CLI registry lookup: EAI_AGAIN registry.npmjs.org
+Live checks not executed; no cloud configuration or credentials available.

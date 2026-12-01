@@ -1,0 +1,7 @@
+Beta 1.8 — deployment preparation only
+Build: PASS (npm run build)
+Local regression: PASS (42 existing application checks, 3 cloud utility tests, 6 new WSGI tests)
+Gunicorn: not installed in current execution environment; runtime unverified
+Render: not provisioned; no public URL
+Neon: earlier user-confirmed connection/login on Beta 1.1; no new live changes or tests
+Backup automation: pending; documented manual workflow only

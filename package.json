@@ -1,0 +1,13 @@
+{
+  "name": "transcendental-family",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node --check app.js && node --check sw.js && python -m py_compile server.py backup.py test_beta.py && python -m py_compile media.py test_13.py test_14.py && python -m py_compile education.py test_15.py && python -m py_compile cloud_verify.py test_cloud.py && python -m py_compile deployment.py test_deployment.py && python -m py_compile security.py test_security.py && python -m py_compile migrate_mfa.py && python -m py_compile acceptance.py test_acceptance.py",
+    "start": "python server.py",
+    "test": "python test_beta.py && python test_13.py && python test_14.py && python test_15.py && python test_cloud.py && python test_deployment.py && python test_security.py && python test_acceptance.py",
+    "cloud:check": "python cloud_verify.py",
+    "cloud:live": "python cloud_verify.py --live",
+    "acceptance": "python acceptance.py"
+  }
+}

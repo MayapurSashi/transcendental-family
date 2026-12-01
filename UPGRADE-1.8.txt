@@ -1,0 +1,33 @@
+TRANSCENDENTAL FAMILY — Beta 1.8 staging deployment candidate
+
+Do not deploy with real devotee data. Keep Beta 1.1 and existing Neon production branch intact.
+No cloud resources were created in this release. Use a separate Neon branch/database containing only synthetic data, preferably with a separate restricted service role. Do not branch a database containing real data into a public staging environment.
+
+LOCAL WINDOWS (CMD)
+Extract to a new folder. Do not overwrite your currently working version.
+py -m pip install -r requirements.txt
+npm run build
+npm test
+Use your existing DATABASE_URL only for deliberately authorized local verification; tests use temporary SQLite databases. Start local server: py server.py
+Never run --init-admin on your working existing account. For a new staging database, configure its DATABASE_URL and run py server.py --init-admin locally once.
+
+RENDER STAGING (when ready for controlled fictional-data testing)
+Create a PRIVATE GitHub repository and upload source only. Exclude .env files, database files, backups, secrets, private-media and any real data. Verify git status before pushing.
+Create a Render Python web service linked to that repository (or use render.yaml as a Blueprint). Review the plan and region in the dashboard before creating it; no pricing or plan availability was verified here.
+Build command: pip install -r requirements-cloud.txt
+Start command: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60 --forwarded-allow-ips='' 'deployment:create_app()'
+Health check path: /healthz
+Set DATABASE_URL in Render secrets to the STAGING database connection string, including SSL parameters.
+Set TF_ORIGIN to the exact HTTPS service origin, e.g. https://your-service.onrender.com (no trailing slash).
+Set TF_DEPLOYMENT_ACK=fictional-data-only; TF_MEDIA_MODE=disabled.
+Do not publish the local development server. Gunicorn is Linux-only; use server.py for local Windows testing.
+
+STAGING CHECKS
+Confirm /healthz returns 200 and {"status":"ok"}. Confirm administrator login, Secure/HttpOnly/SameSite cookie, invalid-origin rejection, sign-out, and fictional mentor/devotee access isolation. Confirm rate limits across restarts and concurrent requests; reverse proxy IP behavior requires specific validation (REMOTE_ADDR may identify the proxy, causing shared limits). Test on mobile. Do not enable actual data uploads.
+
+BACKUPS AND ROLLBACK
+Use Neon recovery capabilities and an independent encrypted PostgreSQL export before any future production migration. Have an authorized operator run pg_dump using a securely configured connection (avoid passwords in command line/history), encrypt the export, store separately, and restore into an isolated database with pg_restore to verify. Media objects need separate backup and inventory reconciliation. This release does not automate PostgreSQL backup/restore. Existing backup.py supports local SQLite only.
+Rollback: redeploy last known-good Git commit and previous settings. New rate_limits table is additive; do not drop existing tables. If rollback after any data change requires restoration, verify in a separate database before switching traffic. No live migration was run.
+
+LIMITATIONS
+Gunicorn is not installed in this environment; the WSGI adapter was tested directly with SQLite. No real HTTPS proxy, Render deploy, PostgreSQL rate-limit execution, distributed load, mobile installation or live Neon migration was verified. MFA secrets are still stored unencrypted in the database; MFA optional, no password recovery, email verification, malware scanning or production audit. The legacy HTTP routes are adapted to WSGI, not rewritten. Fixed-window rate limits are not a full production abuse prevention system. Application server still uses a per-process database lock. Do not use real data or call this production-ready.

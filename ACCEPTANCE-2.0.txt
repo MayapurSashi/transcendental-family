@@ -1,0 +1,31 @@
+TRANSCENDENTAL FAMILY — BETA 2.0 ACCEPTANCE CANDIDATE
+Use fictional records only. No production approval or live deployment.
+
+Windows: extract into a NEW folder. Keep your existing working installation.
+Install dependencies: py -m pip install -r requirements.txt
+Run ACCEPTANCE-WINDOWS.bat (or py acceptance.py). It removes inherited TF_ settings and DATABASE_URL from child test processes. The test suite uses temporary SQLite databases and mocked cloud operations. It does not require your live database credentials.
+
+Before live testing: create an isolated Neon staging branch with fictional data only (do not clone real personal data). Take and verify a backup. Set DATABASE_URL in the same CMD session using the staging connection string; never share credentials. Follow UPGRADE-1.9.txt for MFA encryption and enrollment. Do not enable mandatory MFA until enrollment and recovery codes are verified. Configure private staging object storage only if testing it. Do not reuse real media. Run py cloud_verify.py --live; this writes a temporary SQL table and a synthetic object which it attempts to delete. It does not test application authentication or other Neon services. Start py server.py and browse http://127.0.0.1:8080. Create a staging-only admin using --init-admin only if none exists. Do not reset existing admin credentials unnecessarily.
+
+ID | Acceptance case | Expected | Status
+A01 | Local build and regression | No errors | PASS (see TEST-RESULTS-2.0.txt)
+A02 | Concurrent local HTTP smoke | 40 correct responses, 8 workers | PASS (static/unauthenticated only)
+A03 | Schema reinitialization | Existing fictional account retained | PASS SQLite
+A04 | Live PostgreSQL probe | Temporary table insert/read/rollback | PENDING
+A05 | Staging migration | Existing test accounts and records retained | PENDING
+A06 | Admin login and approvals | Correct role, pending account blocked | PENDING live
+A07 | Mentor assignment and history | Assigned mentor only; history retained | PENDING live
+A08 | Consent and privacy | Journal private; withdrawn consent blocks mentor | PENDING live
+A09 | MFA and recovery | Enrollment, one-time code, recovery, session revocation | PENDING live
+A10 | Private photo and PDF | Upload, authorized read, denial, delete | PENDING live
+A11 | Education | Authorized import, course enrollment and private progress | PENDING live; genuine content absent
+A12 | Regional reports | Correct scope and consent filtering | PENDING live; aggregate reports only
+A13 | Mobile and desktop | Navigation, themes, font size, logout, no overflow | PENDING browser/device
+A14 | Render HTTPS staging | Gunicorn startup, health, cookie security | PENDING
+A15 | Backup and disaster recovery | PostgreSQL and media backup restored into isolated environment | PENDING
+A16 | Realistic load | Authenticated multi-user read/write workload with agreed latency and error targets | PENDING
+A17 | Independent security review | Critical/high findings resolved before real data | PENDING
+A18 | Neon Auth/Functions/Realtime/AI Gateway | Integrate and verify if required | NOT INTEGRATED
+A19 | Pilot authorization | Leadership approval, consent and retention policies | PENDING
+
+Do not interpret local test results as production security certification. Do not publicly expose the local Python server. Do not deploy the Render staging configuration with real data. The application still uses its own authentication and simplified centralized record workflows. Native Flutter APK and genuine archive imports are not included. No live migrations or hosting purchases were made in this release.

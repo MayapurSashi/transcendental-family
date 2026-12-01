@@ -1,0 +1,93 @@
+RUN /opt/nvm/versions/node/v22.16.0/bin/node --check app.js
+RUN /opt/nvm/versions/node/v22.16.0/bin/node --check sw.js
+RUN /opt/pyvenv/bin/python -m py_compile acceptance.py backup.py cloud_verify.py deployment.py education.py media.py migrate_mfa.py security.py server.py test_13.py test_14.py test_15.py test_16_browser.py test_acceptance.py test_beta.py test_cloud.py test_deployment.py test_security.py
+RUN /opt/pyvenv/bin/python test_beta.py
+PASS unauthenticated blocked
+PASS pending account blocked
+PASS privilege escalation blocked
+PASS admin assignment
+PASS profile creation
+PASS assigned profile visibility and unrelated isolation
+PASS assignment history isolation
+PASS unauthorized assignment completion blocked
+PASS learner completion visible to assigned mentor
+PASS learner can reopen assignment
+PASS assignment deletion removes progress
+PASS journal privacy
+PASS care visibility
+PASS unassigned mentor write blocked
+PASS consent revocation
+PASS shared content permissions
+PASS unrelated deletion blocked
+PASS cross-origin write blocked
+PASS audit log
+PASS logout invalidates session
+PASS suspended account session revoked and profile hidden
+PASS mentor demotion removes assignments and sessions
+PASS password change revokes sessions
+PASS login throttling
+PASS authenticated encrypted backup and restore with session invalidation
+RUN /opt/pyvenv/bin/python test_13.py
+PASS TOTP known vector
+PASS invalid MFA rejected
+PASS MFA replay rejected
+PASS recovery code single use
+RUN /opt/pyvenv/bin/python test_14.py
+PASS owner upload/download and image resize
+PASS anonymous and unrelated access denied
+PASS mentor consent required
+PASS documents remain owner-only
+PASS consent withdrawal blocks media access
+PASS invalid image rejected
+PASS authorized deletion and object removal
+RUN /opt/pyvenv/bin/python test_15.py
+PASS education authorization
+PASS resource import and duplicate prevention
+PASS unsafe resource link rejected
+PASS authorized course creation
+PASS enrolment and isolated personal completion
+PASS lesson reopening
+RUN /opt/pyvenv/bin/python test_cloud.py
+test_cleanup_on_read_error (__main__.CloudTests.test_cleanup_on_read_error) ... ok
+test_inventory_no_secrets (__main__.CloudTests.test_inventory_no_secrets) ... ok
+test_missing_s3 (__main__.CloudTests.test_missing_s3) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+RUN /opt/pyvenv/bin/python test_deployment.py
+test_auth (__main__.DeploymentTests.test_auth) ... ok
+test_guard (__main__.DeploymentTests.test_guard) ... ok
+test_headers (__main__.DeploymentTests.test_headers) ... ok
+test_health (__main__.DeploymentTests.test_health) ... ok
+test_health_failure (__main__.DeploymentTests.test_health_failure) ... ok
+test_limits (__main__.DeploymentTests.test_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.294s
+
+OK
+RUN /opt/pyvenv/bin/python test_security.py
+test_cipher (__main__.SecurityTests.test_cipher) ... ok
+test_indexes (__main__.SecurityTests.test_indexes) ... ok
+test_migration (__main__.SecurityTests.test_migration) ... ok
+test_strict_enrolled (__main__.SecurityTests.test_strict_enrolled) ... ok
+test_strict_unenrolled (__main__.SecurityTests.test_strict_unenrolled) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.423s
+
+OK
+RUN /opt/pyvenv/bin/python test_acceptance.py
+test_concurrent_requests (__main__.AcceptanceTests.test_concurrent_requests) ... LOCAL HTTP SMOKE: 40 requests, 8 workers, 0.055s; static and unauthenticated only
+ok
+test_foreign_key_enforcement (__main__.AcceptanceTests.test_foreign_key_enforcement) ... ok
+test_schema_idempotence (__main__.AcceptanceTests.test_schema_idempotence) ... ok
+test_static_assets (__main__.AcceptanceTests.test_static_assets) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.195s
+
+OK
+PASS: local build and regression suite. No live cloud, mobile or production certification.
